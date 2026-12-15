@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối Học Kì 1 - Toán Lớp 2</title>
+    <style>
+        :root {
+            --primary: #1565c0;
+            --primary-light: #e3f2fd;
+            --primary-dark: #0d47a1;
+            --accent: #ef6c00;
+            --bg: #f0f6fc;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --correct-bg: #e8f5e9;
+            --correct-border: #2e7d32;
+            --wrong-bg: #ffebee;
+            --wrong-border: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.55rem;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 20px auto;
+            padding: 0 15px 45px 15px;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 8px;
+            margin-bottom: 18px;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .tab-btn {
+            padding: 10px 10px;
+            border: 2px solid #bbdefb;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: #bbdefb;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-btn.done-badge::after {
+            content: " ✓";
+            font-weight: 900;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topic-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .timer-box {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .btn-reset {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-reset:hover {
+            background-color: #e65100;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .question-card.unanswered-highlight {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #111827;
+            white-space: pre-line;
+        }
+
+        .question-image-wrap {
+            text-align: center;
+            margin: 12px 0 16px 0;
+        }
+
+        .question-image-wrap img {
+            max-width: 100%;
+            max-height: 320px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.15s;
+        }
+
+        .option-label:hover {
+            background-color: #f9fafb;
+            border-color: #cbd5e1;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.25);
+            accent-color: var(--primary);
+        }
+
+        .question-card.correct {
+            border-color: var(--correct-border);
+            background-color: var(--correct-bg);
+        }
+
+        .question-card.wrong {
+            border-color: var(--wrong-border);
+            background-color: var(--wrong-bg);
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-text {
+            color: #1b5e20;
+            background: #c8e6c9;
+        }
+
+        .feedback.wrong-text {
+            color: #b71c1c;
+            background: #ffcdd2;
+        }
+
+        .alert-box {
+            display: none;
+            background-color: #fff3cd;
+            color: #7c2d12;
+            border: 2px solid #f59e0b;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 38px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(21, 101, 192, 0.28);
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .result-board {
+            display: none;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 24px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .result-board h2 {
+            color: var(--primary-dark);
+            margin-top: 0;
+        }
+
+        .score-highlight {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #d32f2f;
+            margin: 10px 0;
+        }
+
+        .result-details {
+            font-size: 1.08rem;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .result-details span {
+            background: #e3f2fd;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ÔN TẬP CUỐI HỌC KÌ 1 - MÔN TOÁN LỚP 2</h1>
+    <p>Số học • Thống kê • Hình học • Đại lượng</p>
+</header>
+
+<div class="container">
+    <div class="tabs" id="tabsContainer"></div>
+
+    <div class="status-bar">
+        <div class="topic-heading" id="topicHeading"></div>
+        <div class="timer-box">⏱️ Thời gian: <span id="timerDisplay">00:00</span></div>
+        <button class="btn-reset" onclick="resetCurrentTopic()">🔄 Làm lại phần này</button>
+    </div>
+
+    <div id="questionsContainer"></div>
+    <div class="alert-box" id="alertBox"></div>
+
+    <div class="submit-section">
+        <button class="btn-submit" id="submitBtn" onclick="submitQuiz()">NỘP BÀI VÀ CHẤM ĐIỂM</button>
+    </div>
+
+    <div class="result-board" id="resultBoard">
+        <h2>🎉 KẾT QUẢ BÀI LÀM 🎉</h2>
+        <div class="score-highlight" id="scoreText"></div>
+        <div class="result-details" id="resultDetails"></div>
+    </div>
+</div>
+
+<script>
+    const topicsData = [
+        {
+            id: "sh1",
+            tabName: "Số học – Phần 1",
+            questions: [
+                {
+                    id: "sh1_q1",
+                    question: "Dãy số được viết theo thứ tự giảm dần là:",
+                    options: [
+                        { text: "35; 46; 53; 64; 26", isCorrect: false },
+                        { text: "64; 53; 46; 35; 26", isCorrect: true },
+                        { text: "26; 46; 64; 53; 35", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q2",
+                    question: "Số gồm 7 chục 9 đơn vị viết là:",
+                    options: [
+                        { text: "79", isCorrect: true },
+                        { text: "97", isCorrect: false },
+                        { text: "99", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q3",
+                    question: "Số liền sau số 98 là:",
+                    options: [
+                        { text: "97", isCorrect: false },
+                        { text: "98", isCorrect: false },
+                        { text: "99", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q4",
+                    question: "Những số vừa lớn hơn 13 vừa bé hơn 16 là:",
+                    options: [
+                        { text: "13; 14", isCorrect: false },
+                        { text: "14; 15", isCorrect: true },
+                        { text: "15; 16", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q5",
+                    question: "Số liền sau của 99 là:",
+                    options: [
+                        { text: "97", isCorrect: false },
+                        { text: "98", isCorrect: false },
+                        { text: "100", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q6",
+                    question: "Số lớn nhất có hai chữ số là:",
+                    options: [
+                        { text: "90", isCorrect: false },
+                        { text: "100", isCorrect: false },
+                        { text: "99", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q7",
+                    question: "Các số tròn chục nhỏ hơn 50 là:",
+                    options: [
+                        { text: "10; 20; 30; 50", isCorrect: false },
+                        { text: "10; 20; 30; 40", isCorrect: true },
+                        { text: "0; 10; 20; 50", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q8",
+                    question: "Số thích hợp viết vào chỗ chấm cho đúng thứ tự: 90 ; …….. ; …….. ; 87 là:",
+                    options: [
+                        { text: "91; 92", isCorrect: false },
+                        { text: "89; 88", isCorrect: true },
+                        { text: "98; 97", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q9",
+                    question: "Tổng của phép tính 28 + 4 là:",
+                    options: [
+                        { text: "32", isCorrect: true },
+                        { text: "68", isCorrect: false },
+                        { text: "22", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q10",
+                    question: "Các số 75, 23, 97, 53 xếp theo thứ tự giảm dần là:",
+                    options: [
+                        { text: "97, 53, 75, 23", isCorrect: false },
+                        { text: "97, 75, 23, 53", isCorrect: false },
+                        { text: "97, 75, 53, 23", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q11",
+                    question: "Số lớn nhất trong các số 24; 33; 67; 16 là:",
+                    options: [
+                        { text: "33", isCorrect: false },
+                        { text: "24", isCorrect: false },
+                        { text: "67", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q12",
+                    question: "Số tròn chục ở giữa số 89 và 91 là:",
+                    options: [
+                        { text: "82", isCorrect: false },
+                        { text: "90", isCorrect: true },
+                        { text: "78", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q13",
+                    question: "Hiệu của 25 và 20 là:",
+                    options: [
+                        { text: "45", isCorrect: false },
+                        { text: "5", isCorrect: true },
+                        { text: "55", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q14",
+                    question: "46 là tổng của hai số nào?",
+                    options: [
+                        { text: "100 và 58", isCorrect: false },
+                        { text: "16 và 30", isCorrect: true },
+                        { text: "34 và 18", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q15",
+                    question: "Mẹ mua về 25 quả cam, chị hái thêm 12 quả cam nữa. Hỏi có tất cả bao nhiêu quả cam?",
+                    options: [
+                        { text: "13 quả", isCorrect: false },
+                        { text: "37 quả", isCorrect: true },
+                        { text: "27 quả", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q16",
+                    question: "Lớp 2/1 có 38 học sinh, trong đó có 19 học sinh nữ. Hỏi lớp 2/1 có bao nhiêu học sinh nam?",
+                    options: [
+                        { text: "19 học sinh", isCorrect: true },
+                        { text: "47 học sinh", isCorrect: false },
+                        { text: "29 học sinh", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q17",
+                    question: "Bạn Nam có 18 quyển vở. Mẹ mua thêm cho Nam 7 quyển vở nữa. Hỏi Nam có tất cả bao nhiêu quyển vở?",
+                    options: [
+                        { text: "11 quyển", isCorrect: false },
+                        { text: "88 quyển", isCorrect: false },
+                        { text: "25 quyển", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q18",
+                    question: "Lớp 2/1 có 38 học sinh. Lớp 2/2 có 36 học sinh. Hỏi lớp 2/1 có nhiều hơn lớp 2/2 bao nhiêu học sinh?",
+                    options: [
+                        { text: "2 học sinh", isCorrect: true },
+                        { text: "64 học sinh", isCorrect: false },
+                        { text: "74 học sinh", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q19",
+                    question: "Tuấn có 58 viên bi, Tuấn cho Ngọc 12 viên bi. Hỏi Tuấn còn lại bao nhiêu viên bi?",
+                    options: [
+                        { text: "31 viên bi", isCorrect: false },
+                        { text: "64 viên bi", isCorrect: false },
+                        { text: "46 viên bi", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q20",
+                    question: "Thảo có 29 cái kẹo, Thảo cho Mai 6 cái kẹo. Hỏi Thảo còn lại bao nhiêu cái kẹo?",
+                    options: [
+                        { text: "35 cái kẹo", isCorrect: false },
+                        { text: "23 cái kẹo", isCorrect: true },
+                        { text: "13 cái kẹo", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh1_q21",
+                    question: "Ngọc hái được 24 bông hoa, Bình hái được 15 bông hoa. Hỏi cả hai bạn hái được bao nhiêu bông hoa?",
+                    options: [
+                        { text: "28 bông hoa", isCorrect: false },
+                        { text: "48 bông hoa", isCorrect: false },
+                        { text: "39 bông hoa", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh1_q22",
+                    question: "Đội Một trồng được 25 cây, đội Hai trồng được 13 cây. Hỏi đội Hai trồng ít hơn đội Một bao nhiêu cây?",
+                    options: [
+                        { text: "38 cây", isCorrect: false },
+                        { text: "48 cây", isCorrect: false },
+                        { text: "12 cây", isCorrect: true }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "sh2",
+            tabName: "Số học – Phần 2",
+            questions: [
+                {
+                    id: "sh2_q1",
+                    question: "Điền số thích hợp vào chỗ chấm: 14 + 27 < … < 94 – 49",
+                    options: [
+                        { text: "41", isCorrect: false },
+                        { text: "43", isCorrect: true },
+                        { text: "45", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q2",
+                    question: "46 + 28 … 25 + 48. Dấu cần điền vào chỗ chấm là:",
+                    options: [
+                        { text: ">", isCorrect: true },
+                        { text: "<", isCorrect: false },
+                        { text: "=", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q3",
+                    question: "Số liền trước số lớn nhất có hai chữ số là:",
+                    options: [
+                        { text: "99", isCorrect: false },
+                        { text: "98", isCorrect: true },
+                        { text: "97", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q4",
+                    question: "Hiệu của số lớn nhất có 2 chữ số và số lớn nhất có 1 chữ số là:",
+                    options: [
+                        { text: "99", isCorrect: false },
+                        { text: "90", isCorrect: true },
+                        { text: "9", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q5",
+                    question: "Số thích hợp điền vào ô trống trong phép tính: ☐ + 4 < 19 - 13 là:",
+                    options: [
+                        { text: "0", isCorrect: false },
+                        { text: "1", isCorrect: true },
+                        { text: "2", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q6",
+                    question: "Kết quả của phép tính: 46 + 32 - 57 = ? là:",
+                    options: [
+                        { text: "12", isCorrect: false },
+                        { text: "21", isCorrect: true },
+                        { text: "22", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q7",
+                    question: "Số chẵn lớn nhất có hai chữ số là:",
+                    options: [
+                        { text: "90", isCorrect: false },
+                        { text: "98", isCorrect: true },
+                        { text: "99", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q8",
+                    question: "Cho dãy số: 2; 12; 22; ...; ...; 52; 62. Hai số điền vào chỗ trống trong dãy là:",
+                    options: [
+                        { text: "32; 33", isCorrect: false },
+                        { text: "32; 42", isCorrect: true },
+                        { text: "42; 52", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q9",
+                    question: "Tìm một số, biết rằng lấy số đó cộng với 32 thì được 58. Số đó là:",
+                    options: [
+                        { text: "25", isCorrect: false },
+                        { text: "26", isCorrect: true },
+                        { text: "90", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q10",
+                    question: "Tổng nào dưới đây bé hơn 56?",
+                    options: [
+                        { text: "50 + 8", isCorrect: false },
+                        { text: "49 + 7", isCorrect: false },
+                        { text: "36 + 19", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh2_q11",
+                    question: "Cho phép tính: 17 + 25 < ….. < 95 – 49. Số thích hợp điền vào chỗ chấm là:",
+                    options: [
+                        { text: "42", isCorrect: false },
+                        { text: "47", isCorrect: false },
+                        { text: "44", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh2_q12",
+                    question: "Biết 75 - ☐ = 70 + 5. Số điền vào ô trống là:",
+                    options: [
+                        { text: "5", isCorrect: false },
+                        { text: "0", isCorrect: true },
+                        { text: "7", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q13",
+                    question: "Trong chuồng có một số con gà, sau khi mua thêm 15 con gà thì tổng số gà trong chuồng là 42 con. Hỏi lúc đầu trong chuồng có bao nhiêu con gà?",
+                    options: [
+                        { text: "57 con", isCorrect: false },
+                        { text: "27 con", isCorrect: true },
+                        { text: "37 con", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh2_q14",
+                    question: "Trong hộp có 35 ngôi sao xanh. Số ngôi sao xanh ít hơn ngôi sao đỏ là 5 ngôi sao. Hỏi trong hộp có bao nhiêu ngôi sao đỏ?",
+                    options: [
+                        { text: "40 ngôi sao", isCorrect: true },
+                        { text: "30 ngôi sao", isCorrect: false },
+                        { text: "85 ngôi sao", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "sh3",
+            tabName: "Số học – Phần 3",
+            questions: [
+                {
+                    id: "sh3_q1",
+                    question: "Số tròn chục liền trước số 53 là:",
+                    options: [
+                        { text: "49", isCorrect: false },
+                        { text: "40", isCorrect: false },
+                        { text: "50", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh3_q2",
+                    question: "Biết số hạng thứ nhất là số liền trước số 48 và số hạng thứ hai là số liền sau số 41. Vậy tổng của chúng là:",
+                    options: [
+                        { text: "98", isCorrect: false },
+                        { text: "89", isCorrect: true },
+                        { text: "7", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh3_q3",
+                    question: "Hiệu của số lớn nhất có hai chữ số khác nhau và 34 là:",
+                    options: [
+                        { text: "99", isCorrect: false },
+                        { text: "98", isCorrect: false },
+                        { text: "64", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "sh3_q4",
+                    question: "Hiệu của số tròn chục liền trước số 82 và số 28 là:",
+                    options: [
+                        { text: "52", isCorrect: true },
+                        { text: "53", isCorrect: false },
+                        { text: "54", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh3_q5",
+                    question: "Tổng của số liền sau số 43 và số liền trước số 18 là:",
+                    options: [
+                        { text: "56", isCorrect: false },
+                        { text: "61", isCorrect: true },
+                        { text: "68", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh3_q6",
+                    question: "Phép tính nào dưới đây có số bị trừ bằng hiệu?",
+                    options: [
+                        { text: "14 – 0", isCorrect: true },
+                        { text: "18 – 3", isCorrect: false },
+                        { text: "22 – 5", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh3_q7",
+                    question: "Quyển truyện có 56 trang. Hoa đã đọc được 3 chục trang. Hỏi Hoa còn phải đọc bao nhiêu trang nữa mới hết quyển truyện?",
+                    options: [
+                        { text: "16 trang truyện", isCorrect: false },
+                        { text: "26 trang truyện", isCorrect: true },
+                        { text: "36 trang truyện", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "sh3_q8",
+                    question: "Khi thêm vào số hạng thứ nhất và bớt đi ở số hạng thứ hai cùng một số đơn vị như nhau thì:",
+                    options: [
+                        { text: "Tổng không thay đổi", isCorrect: true },
+                        { text: "Tổng thêm 1 đơn vị", isCorrect: false },
+                        { text: "Tổng bớt 1 đơn vị", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "tk1",
+            tabName: "Thống kê – Phần 1",
+            questions: [
+                {
+                    id: "tk1_q1",
+                    question: "Quan sát hình tranh dưới đây, có mấy loại?",
+                    image: "tk1-c1.png",
+                    options: [
+                        { text: "4 loại", isCorrect: false },
+                        { text: "5 loại", isCorrect: true },
+                        { text: "6 loại", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "tk1_q2",
+                    question: "Quan sát hình tranh dưới đây, có mấy loại?",
+                    image: "tk1-c2.png",
+                    options: [
+                        { text: "3 loại", isCorrect: false },
+                        { text: "4 loại", isCorrect: false },
+                        { text: "5 loại", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "tk1_q3",
+                    question: "Quan sát hình tranh dưới đây, có mấy loại?",
+                    image: "tk1-c3.png",
+                    options: [
+                        { text: "5 loại", isCorrect: true },
+                        { text: "6 loại", isCorrect: false },
+                        { text: "7 loại", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "tk2",
+            tabName: "Thống kê – Phần 2",
+            questions: [
+                {
+                    id: "tk2_q1",
+                    question: "Thẻ được chọn ........... có số 6 hàng đơn vị.",
+                    image: "tk2-c1.png",
+                    options: [
+                        { text: "có thể", isCorrect: true },
+                        { text: "chắc chắn", isCorrect: false },
+                        { text: "không thể", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "tk2_q2",
+                    question: "Thẻ cá được chọn ........... có số 8 hàng đơn vị.",
+                    image: "tk2-c2.png",
+                    options: [
+                        { text: "có thể", isCorrect: false },
+                        { text: "chắc chắn", isCorrect: false },
+                        { text: "không thể", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "tk2_q3",
+                    question: "Gồm có mấy loại?",
+                    image: "tk2-c3.png",
+                    options: [
+                        { text: "4 loại", isCorrect: false },
+                        { text: "5 loại", isCorrect: false },
+                        { text: "6 loại", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "tk2_q4",
+                    question: "Thẻ được chọn ........... có số 9 hàng chục?",
+                    image: "tk2-c4.png",
+                    options: [
+                        { text: "có thể", isCorrect: false },
+                        { text: "chắc chắn", isCorrect: false },
+                        { text: "không thể", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "tk2_q5",
+                    question: "Thẻ đồ vật được chọn ........... là số có một chữ số.",
+                    image: "tk2-c5.png",
+                    options: [
+                        { text: "có thể", isCorrect: true },
+                        { text: "chắc chắn", isCorrect: false },
+                        { text: "không thể", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "tk3",
+            tabName: "Thống kê – Phần 3",
+            questions: [
+                {
+                    id: "tk3_q1",
+                    question: "Kiểm đếm có bao nhiêu loại?",
+                    image: "tk3-c1.png",
+                    options: [
+                        { text: "7 loại", isCorrect: false },
+                        { text: "8 loại", isCorrect: true },
+                        { text: "9 loại", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "tk3_q2",
+                    question: "Phân loại, kiểm đếm gồm có mấy loại?",
+                    image: "tk3-c2.png",
+                    options: [
+                        { text: "6 loại", isCorrect: false },
+                        { text: "7 loại", isCorrect: false },
+                        { text: "8 loại", isCorrect: true }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "hh1",
+            tabName: "Hình học – Phần 1",
+            questions: [
+                {
+                    id: "hh1_q1",
+                    question: "Quan sát hình tranh dưới đây, Xúc xắc có dạng khối gì?",
+                    image: "hh1-c1.png",
+                    options: [
+                        { text: "Khối cầu", isCorrect: false },
+                        { text: "Khối hộp chữ nhật", isCorrect: false },
+                        { text: "Khối lập phương", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "hh1_q2",
+                    question: "Trong hình vẽ dưới đây có bao nhiêu hình tam giác?",
+                    image: "hh1-c2.png",
+                    options: [
+                        { text: "4", isCorrect: true },
+                        { text: "3", isCorrect: false },
+                        { text: "2", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "hh1_q3",
+                    question: "Trong hình vẽ dưới đây có bao nhiêu hình chữ nhật?",
+                    image: "hh1-c3.png",
+                    options: [
+                        { text: "3", isCorrect: true },
+                        { text: "2", isCorrect: false },
+                        { text: "5", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "hh1_q4",
+                    question: "Quan sát hình tranh dưới đây, vật nào có dạng khối lập phương?",
+                    image: "hh1-c4.png",
+                    options: [
+                        { text: "khối gỗ, viên gạch", isCorrect: false },
+                        { text: "khối gỗ, hộp quà", isCorrect: true },
+                        { text: "khối gỗ, hộp bút", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "hh1_q5",
+                    question: "Quan sát tranh vẽ, cho biết đồ vật nào có dạng khối trụ?",
+                    image: "hh1-c5.png",
+                    options: [
+                        { text: "Nón sinh nhật", isCorrect: false },
+                        { text: "Quả bóng", isCorrect: false },
+                        { text: "Bánh sinh nhật", isCorrect: true }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "hh2",
+            tabName: "Hình học – Phần 2",
+            questions: [
+                {
+                    id: "hh2_q1",
+                    question: "Hình vẽ sau có mấy hình tam giác?",
+                    image: "hh2-c1.png",
+                    options: [
+                        { text: "3", isCorrect: false },
+                        { text: "4", isCorrect: false },
+                        { text: "5", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "hh2_q2",
+                    question: "Quan sát hình tranh dưới đây, vật nào có dạng khối hộp chữ nhật?",
+                    image: "hh2-c2.png",
+                    options: [
+                        { text: "cuộn giấy, hộp khăn giấy", isCorrect: false },
+                        { text: "hộp khăn giấy, viên gạch", isCorrect: true },
+                        { text: "hộp khăn giấy, lon nước", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "hh2_q3",
+                    question: "Số hình tam giác có trong hình vẽ là:",
+                    image: "hh2-c3.png",
+                    options: [
+                        { text: "5", isCorrect: false },
+                        { text: "4", isCorrect: true },
+                        { text: "3", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "hh3",
+            tabName: "Hình học – Phần 3",
+            questions: [
+                {
+                    id: "hh3_q1",
+                    question: "Quan sát tranh vẽ và cho biết hình khối tiếp theo có dạng khối gì?",
+                    image: "hh3-c1.png",
+                    options: [
+                        { text: "Khối cầu", isCorrect: true },
+                        { text: "Khối trụ", isCorrect: false },
+                        { text: "Khối lập phương", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "dl1",
+            tabName: "Đại lượng – Phần 1",
+            questions: [
+                {
+                    id: "dl1_q1",
+                    question: "Quan sát tranh vẽ, cho biết hộp màu xanh nặng bao nhiêu ki-lô-gam?",
+                    image: "dl1-c1.png",
+                    options: [
+                        { text: "4 kg", isCorrect: false },
+                        { text: "2 kg", isCorrect: false },
+                        { text: "3 kg", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "dl1_q2",
+                    question: "Bạn Minh nặng hơn bé Na bao nhiêu ki-lô-gam?",
+                    image: "dl1-c2.png",
+                    options: [
+                        { text: "4 kg", isCorrect: false },
+                        { text: "3 kg", isCorrect: true },
+                        { text: "13 kg", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "dl1_q3",
+                    question: "Hiệu của 61 l và 37 l là:",
+                    options: [
+                        { text: "31 l", isCorrect: false },
+                        { text: "34 l", isCorrect: false },
+                        { text: "24 l", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "dl1_q4",
+                    question: "Quan sát tranh dưới đây, cho biết băng giấy dài bao nhiêu xăng-ti-mét?",
+                    image: "dl1-c4.png",
+                    options: [
+                        { text: "15 cm", isCorrect: false },
+                        { text: "6 cm", isCorrect: false },
+                        { text: "16 cm", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "dl1_q5",
+                    question: "Quan sát tranh dưới đây, cho biết quả nào nặng hơn quả nào?",
+                    image: "dl1-c5.png",
+                    options: [
+                        { text: "Quả cà rốt nặng hơn quả bí ngô", isCorrect: false },
+                        { text: "Quả bí ngô nặng hơn quả cà rốt", isCorrect: true },
+                        { text: "Quả bí ngô nặng bằng quả cà rốt", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "dl2",
+            tabName: "Đại lượng – Phần 2",
+            questions: [
+                {
+                    id: "dl2_q1",
+                    question: "Nếu đổ nước từ hai xô số 2 và số 3 sang xô số 1 thì điều gì sẽ xảy ra?",
+                    image: "dl2-c1.png",
+                    options: [
+                        { text: "Nước sẽ tràn ra ngoài xô số 1.", isCorrect: false },
+                        { text: "Nước vừa đủ đầy xô số 1", isCorrect: true },
+                        { text: "Xô số 1 chưa đầy nước.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "dl2_q2",
+                    question: "Quan sát tranh vẽ, cho biết trong can còn lại bao nhiêu lít nước?",
+                    image: "dl2-c2.png",
+                    options: [
+                        { text: "15 l", isCorrect: false },
+                        { text: "7 l", isCorrect: true },
+                        { text: "8 l", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "dl2_q3",
+                    question: "Một sợi dây dài 83 cm. Sau khi người ta cắt đi 36 cm thì sợi dây còn lại:",
+                    options: [
+                        { text: "20 cm", isCorrect: false },
+                        { text: "57 cm", isCorrect: false },
+                        { text: "47 cm", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "dl2_q4",
+                    question: "Mẹ mua 15 kg gạo, gia đình ăn hết 7 kg. Hỏi còn lại bao nhiêu ki-lô-gam gạo?",
+                    options: [
+                        { text: "8 kg", isCorrect: true },
+                        { text: "22 kg", isCorrect: false },
+                        { text: "7 kg", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "dl2_q5",
+                    question: "Trong bình có 15 l nước. Rót thêm 6 l nước vào bình. Hỏi trong bình có tất cả bao nhiêu lít nước?",
+                    options: [
+                        { text: "2 l", isCorrect: false },
+                        { text: "11 l", isCorrect: false },
+                        { text: "21 l", isCorrect: true }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "dl3",
+            tabName: "Đại lượng – Phần 3",
+            questions: [
+                {
+                    id: "dl3_q1",
+                    question: "Phải lấy hai trong bốn túi gạo nào đặt lên đĩa cân bên phải để cân thăng bằng?",
+                    image: "dl3-c1.png",
+                    options: [
+                        { text: "Túi 1 và Túi 3", isCorrect: false },
+                        { text: "Túi 2 và Túi 3", isCorrect: true },
+                        { text: "Túi 1 và Túi 2", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "dl3_q2",
+                    question: "Đường đi của bạn nào dài nhất?",
+                    image: "dl3-c2.png",
+                    options: [
+                        { text: "Ếch", isCorrect: false },
+                        { text: "Bọ rùa", isCorrect: false },
+                        { text: "Ốc sên", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "dl3_q3",
+                    question: "Quan sát tranh vẽ, biết em bé nặng 5 kg. Hỏi mẹ nặng bao nhiêu ki-lô-gam?",
+                    image: "dl3-c3.png",
+                    options: [
+                        { text: "5 kg", isCorrect: false },
+                        { text: "60 kg", isCorrect: false },
+                        { text: "55 kg", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "dl3_q4",
+                    question: "Một túi đường nặng 3 kg, túi gạo nặng 5 kg. Túi nào nặng hơn và nặng hơn bao nhiêu ki-lô-gam?",
+                    options: [
+                        { text: "Túi đường nặng hơn túi gạo 2 kg", isCorrect: false },
+                        { text: "Túi gạo nặng hơn túi đường 2 kg", isCorrect: true },
+                        { text: "Hai túi nặng bằng nhau", isCorrect: false }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    const STORAGE_KEY = "toan2_hk1_hanle_root_v1";
+    let appState = { currentTab: 0, topics: {} };
+    let timerInterval = null;
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function shuffleOptionsSmart(options) {
+        const fixedKeywords = ["tất cả đều đúng", "tất cả các ý trên", "cả a, b", "cả 3 ý", "hai túi nặng bằng nhau"];
+        const normalOpts = [];
+        const fixedOpts = [];
+
+        options.forEach(opt => {
+            const lower = opt.text.toLowerCase();
+            if (fixedKeywords.some(kw => lower.includes(kw))) {
+                fixedOpts.push(opt);
+            } else {
+                normalOpts.push(opt);
+            }
+        });
+
+        return [...shuffleArray(normalOpts), ...fixedOpts];
+    }
+
+    function initTopicState(topicIndex) {
+        const topic = topicsData[topicIndex];
+        const shuffledQuestions = shuffleArray(topic.questions).map(q => ({
+            ...q,
+            shuffledOptions: shuffleOptionsSmart(q.options)
+        }));
+
+        appState.topics[topic.id] = {
+            questions: shuffledQuestions,
+            answers: {},
+            submitted: false,
+            elapsedSeconds: 0
+        };
+        saveState();
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                appState = JSON.parse(saved);
+            } catch (e) {
+                appState = { currentTab: 0, topics: {} };
+            }
+        }
+        topicsData.forEach((topic, idx) => {
+            if (!appState.topics[topic.id]) {
+                initTopicState(idx);
+            }
+        });
+    }
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function formatTime(totalSeconds) {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        const currentTopic = topicsData[appState.currentTab];
+        const topicState = appState.topics[currentTopic.id];
+
+        document.getElementById("timerDisplay").textContent = formatTime(topicState.elapsedSeconds);
+
+        if (!topicState.submitted) {
+            timerInterval = setInterval(() => {
+                topicState.elapsedSeconds++;
+                document.getElementById("timerDisplay").textContent = formatTime(topicState.elapsedSeconds);
+                saveState();
+            }, 1000);
+        }
+    }
+
+    function renderTabs() {
+        const tabsContainer = document.getElementById("tabsContainer");
+        tabsContainer.innerHTML = "";
+        topicsData.forEach((topic, index) => {
+            const btn = document.createElement("button");
+            const isDone = appState.topics[topic.id]?.submitted;
+            btn.className = "tab-btn" + (index === appState.currentTab ? " active" : "") + (isDone ? " done-badge" : "");
+            btn.textContent = topic.tabName;
+            btn.onclick = () => switchTab(index);
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    function switchTab(index) {
+        appState.currentTab = index;
+        saveState();
+        renderTabs();
+        renderCurrentTopic();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildImageCandidates(baseName) {
+        const base = baseName.replace(/\.(png|jpg|jpeg)$/i, "");
+        return [
+            baseName,
+            base + ".png",
+            base + ".jpg",
+            base + ".png.jpg",
+            base + ".png.png"
+        ];
+    }
+
+    function renderCurrentTopic() {
+        const topic = topicsData[appState.currentTab];
+        const topicState = appState.topics[topic.id];
+
+        document.getElementById("alertBox").style.display = "none";
+        document.getElementById("topicHeading").textContent = topic.tabName.toUpperCase();
+
+        const qContainer = document.getElementById("questionsContainer");
+        qContainer.innerHTML = "";
+        const labels = ["a", "b", "c", "d"];
+
+        topicState.questions.forEach((q, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `card_${q.id}`;
+
+            const title = document.createElement("div");
+            title.className = "question-title";
+            title.textContent = `Câu ${qIdx + 1}: ${q.question}`;
+            card.appendChild(title);
+
+            if (q.image) {
+                const imgWrap = document.createElement("div");
+                imgWrap.className = "question-image-wrap";
+                const img = document.createElement("img");
+                const candidates = buildImageCandidates(q.image);
+                let tryIdx = 0;
+
+                img.alt = `Hình minh họa câu ${qIdx + 1}`;
+                img.onerror = function() {
+                    tryIdx++;
+                    if (tryIdx < candidates.length) {
+                        img.src = candidates[tryIdx];
+                    } else {
+                        imgWrap.style.display = "none";
+                    }
+                };
+                img.src = candidates[0];
+                imgWrap.appendChild(img);
+                card.appendChild(imgWrap);
+            }
+
+            const optList = document.createElement("div");
+            optList.className = "options-list";
+
+            q.shuffledOptions.forEach((opt, optIdx) => {
+                const label = document.createElement("label");
+                label.className = "option-label";
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = q.id;
+                radio.value = optIdx;
+                radio.disabled = topicState.submitted;
+
+                if (topicState.answers[q.id] === optIdx) {
+                    radio.checked = true;
+                }
+
+                radio.onchange = () => {
+                    topicState.answers[q.id] = optIdx;
+                    card.classList.remove("unanswered-highlight");
+                    saveState();
+                };
+
+                const span = document.createElement("span");
+                span.textContent = `${labels[optIdx]}. ${opt.text}`;
+
+                label.appendChild(radio);
+                label.appendChild(span);
+                optList.appendChild(label);
+            });
+
+            card.appendChild(optList);
+
+            const feedback = document.createElement("div");
+            feedback.className = "feedback";
+            feedback.id = `fb_${q.id}`;
+            card.appendChild(feedback);
+
+            qContainer.appendChild(card);
+        });
+
+        const submitBtn = document.getElementById("submitBtn");
+        const resultBoard = document.getElementById("resultBoard");
+
+        if (topicState.submitted) {
+            submitBtn.style.display = "none";
+            evaluateAndShowResult(false);
+        } else {
+            submitBtn.style.display = "inline-block";
+            resultBoard.style.display = "none";
+        }
+
+        startTimer();
+    }
+
+    function submitQuiz() {
+        const topic = topicsData[appState.currentTab];
+        const topicState = appState.topics[topic.id];
+        const alertBox = document.getElementById("alertBox");
+
+        const unansweredNumbers = [];
+        let firstUnansweredCard = null;
+
+        topicState.questions.forEach((q, idx) => {
+            const card = document.getElementById(`card_${q.id}`);
+            if (topicState.answers[q.id] === undefined) {
+                unansweredNumbers.push(idx + 1);
+                card.classList.add("unanswered-highlight");
+                if (!firstUnansweredCard) firstUnansweredCard = card;
+            } else {
+                card.classList.remove("unanswered-highlight");
+            }
+        });
+
+        if (unansweredNumbers.length > 0) {
+            alertBox.textContent = `⚠️ Em chưa hoàn thành các câu: ${unansweredNumbers.join(", ")}. Hãy làm hết các câu rồi mới nộp bài nhé!`;
+            alertBox.style.display = "block";
+            if (firstUnansweredCard) {
+                firstUnansweredCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            return;
+        }
+
+        alertBox.style.display = "none";
+        topicState.submitted = true;
+        saveState();
+        renderTabs();
+        if (timerInterval) clearInterval(timerInterval);
+
+        document.getElementById("submitBtn").style.display = "none";
+        evaluateAndShowResult(true);
+    }
+
+    function evaluateAndShowResult(scrollToResult) {
+        const topic = topicsData[appState.currentTab];
+        const topicState = appState.topics[topic.id];
+        const labels = ["a", "b", "c", "d"];
+
+        let correctCount = 0;
+        const total = topicState.questions.length;
+
+        topicState.questions.forEach((q) => {
+            const card = document.getElementById(`card_${q.id}`);
+            const feedback = document.getElementById(`fb_${q.id}`);
+            const selectedIdx = topicState.answers[q.id];
+            const selectedOpt = q.shuffledOptions[selectedIdx];
+
+            card.querySelectorAll("input[type='radio']").forEach(r => r.disabled = true);
+
+            if (selectedOpt && selectedOpt.isCorrect) {
+                correctCount++;
+                card.classList.add("correct");
+                feedback.className = "feedback show correct-text";
+                feedback.textContent = "✅ Chính xác!";
+            } else {
+                card.classList.add("wrong");
+                const correctIdx = q.shuffledOptions.findIndex(o => o.isCorrect);
+                const correctText = `${labels[correctIdx]}. ${q.shuffledOptions[correctIdx].text}`;
+                feedback.className = "feedback show wrong-text";
+                feedback.textContent = `❌ Chưa đúng. Đáp án đúng là: ${correctText}`;
+            }
+        });
+
+        const score = ((correctCount / total) * 10).toFixed(1).replace(/\.0$/, "");
+        const wrongCount = total - correctCount;
+
+        document.getElementById("scoreText").textContent = `Điểm số: ${score} / 10 điểm`;
+        document.getElementById("resultDetails").innerHTML = `
+            <span>✅ Số câu đúng: ${correctCount}/${total}</span>
+            <span>❌ Số câu sai: ${wrongCount}/${total}</span>
+            <span>⏱️ Thời gian làm bài: ${formatTime(topicState.elapsedSeconds)}</span>
+        `;
+
+        const resultBoard = document.getElementById("resultBoard");
+        resultBoard.style.display = "block";
+        if (scrollToResult) {
+            resultBoard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }
+
+    function resetCurrentTopic() {
+        const topic = topicsData[appState.currentTab];
+        if (confirm(`Em có muốn làm lại "${topic.tabName}" không? Câu hỏi và đáp án sẽ được đảo lại mới.`)) {
+            initTopicState(appState.currentTab);
+            renderTabs();
+            renderCurrentTopic();
+        }
+    }
+
+    loadState();
+    renderTabs();
+    renderCurrentTopic();
+</script>
+
+</body>
+</html>
