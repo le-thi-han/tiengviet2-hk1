@@ -1237,7 +1237,7 @@
                 const correctIdx = q.shuffledOptions.findIndex(o => o.isCorrect);
                 const correctText = `${labels[correctIdx]}. ${q.shuffledOptions[correctIdx].text}`;
                 feedback.className = "feedback show wrong-text";
-                feedback.textContent = `❌ Chưa đúng. Đáp án đúng là: ${correctText}`;
+                feedback.textContent = `❌ Đáp án đúng là: ${correctText}`;
             }
         });
 
