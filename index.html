@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối Học Kì 1 - Tiếng Việt Lớp 2</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #e8f5e9;
+            --primary-dark: #1b5e20;
+            --accent: #ef6c00;
+            --bg: #f3f8f4;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --correct-bg: #e8f5e9;
+            --correct-border: #2e7d32;
+            --wrong-bg: #ffebee;
+            --wrong-border: #d32f2f;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.55rem;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px 45px 15px;
+        }
+
+        /* Thanh Tabs 10 bài đọc hiểu */
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+            gap: 8px;
+            margin-bottom: 18px;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .tab-btn {
+            padding: 10px 12px;
+            border: 2px solid #c8e6c9;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: #c8e6c9;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-btn.done-badge::after {
+            content: " ✓";
+            font-weight: 900;
+        }
+
+        /* Thanh trạng thái & Nút làm lại */
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .timer-box {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .btn-reset {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-reset:hover {
+            background-color: #e65100;
+        }
+
+        /* Khung văn bản bài đọc */
+        .reading-box {
+            background: var(--card-bg);
+            border-left: 6px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        .reading-title {
+            text-align: center;
+            color: var(--primary-dark);
+            font-size: 1.38rem;
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .reading-content {
+            font-size: 1.15rem;
+            line-height: 1.85;
+            text-align: justify;
+            color: #111827;
+        }
+
+        .reading-content p {
+            margin: 0 0 12px 0;
+            text-indent: 28px;
+        }
+
+        /* Thẻ câu hỏi */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .question-card.unanswered-highlight {
+            border-color: #f59e0b;
+            background-color: #fffbeb;
+        }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: #111827;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.15s;
+        }
+
+        .option-label:hover {
+            background-color: #f9fafb;
+            border-color: #cbd5e1;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.25);
+            accent-color: var(--primary);
+        }
+
+        /* Phản hồi đúng / sai */
+        .question-card.correct {
+            border-color: var(--correct-border);
+            background-color: var(--correct-bg);
+        }
+
+        .question-card.wrong {
+            border-color: var(--wrong-border);
+            background-color: var(--wrong-bg);
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct-text {
+            color: #1b5e20;
+            background: #c8e6c9;
+        }
+
+        .feedback.wrong-text {
+            color: #b71c1c;
+            background: #ffcdd2;
+        }
+
+        /* Thông báo câu chưa làm & Nộp bài */
+        .alert-box {
+            display: none;
+            background-color: #fff3cd;
+            color: #7c2d12;
+            border: 2px solid #f59e0b;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 38px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.28);
+            transition: 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Bảng kết quả */
+        .result-board {
+            display: none;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 24px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .result-board h2 {
+            color: var(--primary-dark);
+            margin-top: 0;
+        }
+
+        .score-highlight {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #d32f2f;
+            margin: 10px 0;
+        }
+
+        .result-details {
+            font-size: 1.08rem;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .result-details span {
+            background: #f1f8e9;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ÔN TẬP CUỐI HỌC KÌ 1 - MÔN TIẾNG VIỆT LỚP 2</h1>
+    <p>Năm học 2026 – 2027 • Đọc hiểu & Luyện từ và câu</p>
+</header>
+
+<div class="container">
+    <!-- 10 Thẻ Tab bài đọc hiểu -->
+    <div class="tabs" id="tabsContainer"></div>
+
+    <!-- Thời gian & Nút làm lại -->
+    <div class="status-bar">
+        <div class="timer-box">⏱️ Thời gian làm bài: <span id="timerDisplay">00:00</span></div>
+        <button class="btn-reset" onclick="resetCurrentLesson()">🔄 Làm lại bài này</button>
+    </div>
+
+    <!-- Khung bài đọc -->
+    <div class="reading-box">
+        <h2 class="reading-title" id="readingTitle"></h2>
+        <div class="reading-content" id="readingContent"></div>
+    </div>
+
+    <!-- Hệ thống câu hỏi -->
+    <div id="questionsContainer"></div>
+
+    <!-- Thông báo hoàn thành câu chưa làm -->
+    <div class="alert-box" id="alertBox"></div>
+
+    <!-- Nút nộp bài -->
+    <div class="submit-section">
+        <button class="btn-submit" id="submitBtn" onclick="submitQuiz()">NỘP BÀI VÀ CHẤM ĐIỂM</button>
+    </div>
+
+    <!-- Kết quả -->
+    <div class="result-board" id="resultBoard">
+        <h2>🎉 KẾT QUẢ BÀI LÀM 🎉</h2>
+        <div class="score-highlight" id="scoreText"></div>
+        <div class="result-details" id="resultDetails"></div>
+    </div>
+</div>
+
+<script>
+    const lessonsData = [
+        {
+            id: "bai1",
+            tabName: "Bài 1: Một tiết học vui",
+            title: "MỘT TIẾT HỌC VUI",
+            paragraphs: [
+                "1. Thấy thầy giáo xách giỏ trái cây vào lớp, chúng tôi rất ngạc nhiên: Thầy mang trái cây đến lớp làm gì nhỉ? Thầy mỉm cười: – Thầy muốn các em quan sát những trái cây này để viết đoạn văn tả một loại trái cây mà mình yêu thích.",
+                "2. Chúng tôi chuyền tay nhau, vuốt ve, ngắm nghía và ngửi những trái táo, lê, chuối, xoài, quýt,... mà thầy đưa cho. – Bây giờ, các em hãy nếm thử trái cây và cảm nhận vị thơm ngon của chúng! Các em cho thầy biết mình thích ăn loại trái nào nhất và tại sao mình thích loại trái đó nhé!",
+                "3. Chúng tôi cùng nhau ăn trái cây rồi nói cảm nhận của mình. Thầy vui vẻ nói: – Mỗi loại trái cây có hình dáng, màu sắc và hương vị riêng. Các em hãy nhớ lại những điều đã quan sát và tả loại trái cây mà mình thích nhất! Đừng quên so sánh với loại trái cây khác nhé! Tôi vừa viết vừa nghĩ: Hóa ra phải quan sát thì mới tả đúng và hay được. Tiết học vui quá!"
+            ],
+            questions: [
+                {
+                    id: "b1_q1",
+                    question: "Thầy giáo mang vật gì vào lớp học?",
+                    options: [
+                        { text: "một giỏ trái cây", isCorrect: true },
+                        { text: "một túi trái cây", isCorrect: false },
+                        { text: "một thùng trái cây", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b1_q2",
+                    question: "Thầy giáo mang trái cây đến lớp để làm gì?",
+                    options: [
+                        { text: "để cho học sinh ăn liên hoan", isCorrect: false },
+                        { text: "để học sinh quan sát viết đoạn văn", isCorrect: true },
+                        { text: "để hướng dẫn các bạn cách trồng cây ăn quả", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b1_q3",
+                    question: "Các bạn học sinh đã làm những gì với những trái cây thầy đưa cho?",
+                    options: [
+                        { text: "vuốt ve, ngắm nghía rồi cất vào cặp", isCorrect: false },
+                        { text: "chỉ ngồi nhìn và nghe thầy giáo giới thiệu", isCorrect: false },
+                        { text: "vuốt ve, ngắm nghía, ngửi và nếm thử hương vị", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "b1_q4",
+                    question: "Các từ ngữ \"táo, lê, chuối, xoài, quýt\" thuộc nhóm từ nào sau đây?",
+                    options: [
+                        { text: "từ chỉ hoạt động", isCorrect: false },
+                        { text: "từ chỉ sự vật", isCorrect: true },
+                        { text: "từ chỉ đặc điểm", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b1_q5",
+                    question: "Qua tiết học trải nghiệm thực tế, bạn nhỏ đã rút ra bài học gì về cách làm bài văn miêu tả?",
+                    options: [
+                        { text: "Phải quan sát kĩ thì mới tả đúng và hay được.", isCorrect: true },
+                        { text: "Phải ăn thật nhiều trái cây mới viết văn hay.", isCorrect: false },
+                        { text: "Phải học thuộc đoạn văn miêu tả của thầy giáo.", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai2",
+            tabName: "Bài 2: Ươm mầm",
+            title: "ƯƠM MẦM",
+            paragraphs: [
+                "1. Rô-linh là nhà văn nổi tiếng thế giới. Trẻ em khắp nơi đều biết nhân vật Ha-ri Pót-tơ của bà.",
+                "2. Tài năng của Rô-linh đã ươm mầm từ những câu chuyện mà bà và cô em gái tên là Di tự nghĩ ra và kể cho nhau nghe suốt thời thơ ấu. Di rất thích nghe chị kể chuyện và thường nài nỉ chị kể đi kể lại. Một trong những câu chuyện hai chị em yêu thích là chuyện Di bị ngã xuống hang thỏ và được gia đình thỏ cho ăn dâu tây.",
+                "3. Để nhớ và kể lại cho em, cô chị bắt đầu ghi lại những câu chuyện của mình. Câu chuyện đầu tiên cô viết lên giấy là chuyện về một chú thỏ bị lên sởi. Chú thỏ ốm được bạn bè đến thăm, trong đó có một con ong khổng lồ tên là Cô Ong.",
+                "4. Trong suốt những năm học phổ thông, Rô-linh luôn được đánh giá là một trong những học sinh tài năng nhất. Cô thường được giao phụ trách việc tổ chức các buổi sinh hoạt toàn trường."
+            ],
+            questions: [
+                {
+                    id: "b2_q1",
+                    question: "Tài năng của Rô-linh được bắt nguồn từ đâu?",
+                    options: [
+                        { text: "Truyện bà kể lúc đi ngủ cho hai chị em nghe.", isCorrect: false },
+                        { text: "Từ những câu chuyện Rô-linh và em gái nghĩ ra.", isCorrect: true },
+                        { text: "Phim hoạt hình hai chị em xem lúc thời thơ ấu.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b2_q2",
+                    question: "Để nhớ lại câu chuyện, Rô-linh đã làm gì?",
+                    options: [
+                        { text: "nhờ cô giáo ghi âm", isCorrect: false },
+                        { text: "ghi lại chuyện lên giấy", isCorrect: true },
+                        { text: "đọc đi đọc lại nhiều lần", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b2_q3",
+                    question: "Di rất thích nghe ai kể chuyện?",
+                    options: [
+                        { text: "chị kể chuyện", isCorrect: true },
+                        { text: "cô giáo kể chuyện", isCorrect: false },
+                        { text: "mẹ kể chuyện", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b2_q4",
+                    question: "Câu văn: \"Rô-linh là nhà văn nổi tiếng thế giới.\" thuộc mẫu câu nào?",
+                    options: [
+                        { text: "Câu giới thiệu", isCorrect: true },
+                        { text: "Câu nêu hoạt động", isCorrect: false },
+                        { text: "Câu nêu đặc điểm", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai3",
+            tabName: "Bài 3: Con nuôi",
+            title: "CON NUÔI",
+            paragraphs: [
+                "1. Một hôm, cô giáo cho cả lớp xem một bức tranh rồi hỏi: – Các em có nhận xét gì về bức tranh này? Đó là bức tranh vẽ một gia đình. Trong tranh, một cậu bé có màu tóc và khuôn mặt khác hẳn mọi người. Hầu như cả lớp đều nhận ra điều này. Hoàng nhanh nhảu giơ tay: – Thưa cô, bạn này là con nuôi ạ.",
+                "2. Cô giáo mỉm cười: – Em nói đúng rồi. Nhưng ai có thể nói về tình cảm giữa mọi người trong gia đình này? Cô giáo vừa dứt lời thì Ngọc lên tiếng: – Thưa cô, em nhận thấy mọi người trong gia đình này rất yêu quý nhau. Em biết vì em cũng là con nuôi ạ.",
+                "3. Con nuôi là gì? – Một học sinh hỏi. Không một chút chần chừ, Ngọc kiêu hãnh trả lời: – Bố mẹ tớ bảo: “Con nuôi không được cha mẹ sinh ra nhưng được nuôi dưỡng và lớn lên từ trái tim yêu thương của cha mẹ.”. Cô giáo và tất cả các bạn trong lớp dành cho Ngọc một tràng vỗ tay thật ấm áp."
+            ],
+            questions: [
+                {
+                    id: "b3_q1",
+                    question: "Đầu tiết học, cô giáo đã yêu cầu cả lớp làm việc gì?",
+                    options: [
+                        { text: "Nhận xét về một bài tập viết", isCorrect: false },
+                        { text: "Nhận xét về một bài đọc mẫu", isCorrect: false },
+                        { text: "Nhận xét về một bức tranh vẽ gia đình", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "b3_q2",
+                    question: "Vì sao bạn Hoàng nhận ra cậu bé trong bức tranh là con nuôi?",
+                    options: [
+                        { text: "Bạn trai có màu tóc và khuôn mặt khác hẳn mọi người", isCorrect: true },
+                        { text: "Bạn trai có màu da và khuôn mặt khác hẳn mọi người", isCorrect: false },
+                        { text: "Bạn trai có màu da và đôi mắt khác hẳn mọi người", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b3_q3",
+                    question: "Sau câu trả lời của bạn Ngọc, cô giáo và cả lớp đã có phản ứng thế nào?",
+                    options: [
+                        { text: "Cả lớp im lặng vì ngạc nhiên.", isCorrect: false },
+                        { text: "Dành cho Ngọc một tràng vỗ tay thật ấm áp.", isCorrect: true },
+                        { text: "Cô giáo yêu cầu bạn khác nhận xét tiếp.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b3_q4",
+                    question: "Các từ \"yêu quý, yêu thương, nuôi dưỡng, chăm sóc\" là từ chỉ:",
+                    options: [
+                        { text: "màu sắc", isCorrect: false },
+                        { text: "tình cảm", isCorrect: true },
+                        { text: "hình dáng", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b3_q5",
+                    question: "Vì sao bạn Ngọc vui và tự hào?",
+                    options: [
+                        { text: "Vì được cha mẹ yêu thương.", isCorrect: true },
+                        { text: "Vì muốn hơn các bạn.", isCorrect: false },
+                        { text: "Vì ngại nói về gia đình.", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai4",
+            tabName: "Bài 4: Một ngày hoài phí",
+            title: "MỘT NGÀY HOÀI PHÍ",
+            paragraphs: [
+                "1. Mẹ đánh thức cậu con trai dậy và dặn: – Hôm nay, con hãy trồng một cái cây và đọc quyển truyện này nhé! Mẹ đi rồi, cậu bé lại nằm xuống và thiếp đi. Khi cậu tỉnh dậy, Mặt Trời đã lên cao. Cậu muốn bắt tay vào việc nhưng lại nghĩ: “Mình còn cả một ngày mà.” Sau một hồi chạy nhảy ngoài vườn, cậu lại ngồi nghỉ, quên hẳn lời mẹ dặn.",
+                "2. Buổi chiều, mẹ về. Thấy con chưa làm được gì, mẹ bảo: – Con hãy đi theo mẹ xem hôm nay mọi người làm được những gì. Mẹ đưa cậu đến bên một đống thóc lớn và nói: – Buổi sáng, những hạt thóc còn nằm trên bông lúa. Cô lái máy gặt đập đã làm việc suốt ngày để có đống thóc này. Sau đó, hai mẹ con vào thư viện. Bác thủ thư chỉ lên cái giá lớn đầy sách: – Đây là những cuốn sách mọi người đã đọc hôm nay. Cậu bé hiểu mình đã để một ngày trôi qua hoài phí."
+            ],
+            questions: [
+                {
+                    id: "b4_q1",
+                    question: "Trước khi đi làm, người mẹ đã dặn cậu con trai làm những việc gì?",
+                    options: [
+                        { text: "Trồng một cái cây và đọc một quyển truyện", isCorrect: true },
+                        { text: "Trồng một vườn cây và đọc một quyển sách", isCorrect: false },
+                        { text: "Đọc xong hai quyển truyện và tưới cây", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b4_q2",
+                    question: "Trong suốt cả ngày hôm đó, cậu bé đã làm những gì?",
+                    options: [
+                        { text: "Cậu ngồi đọc sách và chăm sóc cây ngoài vườn", isCorrect: false },
+                        { text: "Nằm ngủ rồi ra vườn chạy nhảy, ngồi nghỉ", isCorrect: true },
+                        { text: "Giúp mẹ nấu cơm và dọn dẹp góc học tập", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b4_q3",
+                    question: "Buổi chiều trở về, mẹ đã dẫn cậu bé đi đến những đâu?",
+                    options: [
+                        { text: "Đến cánh đồng lúa và ra chợ mua sắm", isCorrect: false },
+                        { text: "Đến bên một đống thóc lớn và tới thư viện", isCorrect: true },
+                        { text: "Đến nhà bác thủ thư và trường học", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b4_q4",
+                    question: "Câu văn: \"Cô lái máy gặt đập đã làm việc suốt ngày để có đống thóc này.\" thuộc kiểu câu nào?",
+                    options: [
+                        { text: "Ai là gì?", isCorrect: false },
+                        { text: "Ai làm gì?", isCorrect: true },
+                        { text: "Ai thế nào?", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b4_q5",
+                    question: "Vì sao cậu bé thấy mình đã lãng phí một ngày?",
+                    options: [
+                        { text: "Vì cậu bé bị mẹ mình mắng.", isCorrect: false },
+                        { text: "Vì đọc mãi chưa xong cuốn truyện.", isCorrect: false },
+                        { text: "Vì mọi người làm việc, còn cậu thì chơi.", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "b4_q6",
+                    question: "Từ nào dưới đây chỉ hoạt động của cậu bé khi ở nhà một mình?",
+                    options: [
+                        { text: "chạy nhảy", isCorrect: true },
+                        { text: "đống thóc", isCorrect: false },
+                        { text: "thư viện", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai5",
+            tabName: "Bài 5: Sự tích cây vú sữa",
+            title: "SỰ TÍCH CÂY VÚ SỮA",
+            paragraphs: [
+                "1. Ngày xưa, có một cậu bé ham chơi. Một lần, bị mẹ mắng, cậu vùng vằng bỏ đi. Cậu la cà khắp nơi, chẳng nghĩ đến mẹ ở nhà mỏi mắt chờ mong.",
+                "2. Một hôm, vừa đói vừa rét, cậu mới tìm đường về nhà. Ở nhà, cảnh vật vẫn như xưa, nhưng không thấy mẹ đâu. Cậu khản tiếng gọi mẹ, rồi ôm lấy một cây xanh trong vườn mà khóc. Cây xanh bỗng run rẩy. Từ các cành lá, những đài hoa bé tí trổ ra, nở trắng như mây. Hoa tàn, quả xuất hiện, lớn nhanh, da căng mịn, xanh óng ánh, rồi chín. Một quả rơi vào lòng cậu.",
+                "3. Môi cậu vừa chạm vào, một dòng sữa trắng trào ra, ngọt thơm như sữa mẹ. Cậu nhìn lên tán lá. Lá một mặt xanh bóng, mặt kia đỏ hoe như mắt mẹ khóc chờ con. Cậu bé oà khóc. Cây xoà cành ôm cậu, như tay mẹ âu yếm vỗ về. Trái cây thơm ngon ở vườn nhà cậu bé, ai cũng thích. Họ đem hạt gieo trồng khắp nơi và gọi đó là cây vú sữa."
+            ],
+            questions: [
+                {
+                    id: "b5_q1",
+                    question: "Vì sao cậu bé trong câu chuyện lại bỏ nhà ra đi?",
+                    options: [
+                        { text: "Vì ham chơi, bị mẹ mắng.", isCorrect: true },
+                        { text: "Vì muốn đi khám phá.", isCorrect: false },
+                        { text: "Vì bị lạc đường.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b5_q2",
+                    question: "Khi quay trở về nhà, cảnh tượng ở nhà thế nào?",
+                    options: [
+                        { text: "Cảnh vật thay đổi, mẹ đang rửa bát đợi cậu.", isCorrect: false },
+                        { text: "Cảnh vật vẫn như xưa, nhưng không thấy mẹ.", isCorrect: true },
+                        { text: "Cảnh vật vẫn như vậy, mẹ đang đợi cậu về để ăn cơm.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b5_q3",
+                    question: "Khi môi cậu bé vừa chạm vào quả chín, điều kì diệu gì đã xảy ra?",
+                    options: [
+                        { text: "Dòng sữa trắng trào ra, ngọt thơm.", isCorrect: true },
+                        { text: "Quả phát sáng rồi rơi vào lòng cậu.", isCorrect: false },
+                        { text: "Nước quả chảy ra như dòng nước suối.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b5_q4",
+                    question: "Câu \"Cây xoà cành ôm cậu, ............................\". Chọn ý đúng để điền vào chỗ chấm.",
+                    options: [
+                        { text: "như tay mẹ âu yếm vỗ về.", isCorrect: true },
+                        { text: "như tay mẹ che chở yêu thương.", isCorrect: false },
+                        { text: "như tay mẹ vuốt ve mỗi ngày.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b5_q5",
+                    question: "Chi tiết cây xanh bỗng run rẩy, trổ hoa kết quả rồi ôm lấy cậu bé thể hiện ý nghĩa gì?",
+                    options: [
+                        { text: "Tình yêu thiên nhiên của bạn nhỏ.", isCorrect: false },
+                        { text: "Tình yêu thương và sự chở che của mẹ.", isCorrect: true },
+                        { text: "Lòng biết ơn của cậu bé đối với cây.", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai6",
+            tabName: "Bài 6: Bé Mai đã lớn",
+            title: "BÉ MAI ĐÃ LỚN",
+            paragraphs: [
+                "Bé Mai rất thích làm người lớn. Bé thử đủ mọi cách. Lúc đầu, bé đi giày của mẹ, buộc tóc theo kiểu của cô. Bé lại còn đeo túi xách và đồng hồ nữa. Nhưng mọi người chỉ nhìn bé và cười.",
+                "Sau đó, Mai thử quét nhà như mẹ. Bé quét sạch đến nỗi bố phải ngạc nhiên: – Ồ, con gái của bố quét nhà sạch quá! Y như mẹ quét vậy.",
+                "Khi mẹ chuẩn bị nấu cơm, Mai giúp mẹ nhặt rau. Trong khi mẹ làm thức ăn, Mai dọn bát đũa, xếp thật ngay ngắn trên bàn. Cả bố và mẹ đều vui. Lúc ngồi ăn cơm, mẹ nói: – Bé Mai nhà ta đã lớn thật rồi. Mai cảm thấy lạ. Bé không đi giày của mẹ, không buộc tóc giống cô, không đeo đồng hồ. Nhưng bố mẹ đều nói rằng em đã lớn."
+            ],
+            questions: [
+                {
+                    id: "b6_q1",
+                    question: "Các từ chỉ sự vật là:",
+                    options: [
+                        { text: "Mai, đồng hồ, túi xách, quét", isCorrect: false },
+                        { text: "Mai, đồng hồ, túi xách, bát đũa", isCorrect: true },
+                        { text: "Mai, đồng hồ, túi xách, ngay ngắn", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b6_q2",
+                    question: "Các từ chỉ hoạt động là:",
+                    options: [
+                        { text: "buộc, đeo, nhìn, mẹ", isCorrect: false },
+                        { text: "buộc, đeo, nhìn, sạch", isCorrect: false },
+                        { text: "buộc, đeo, nhìn, quét", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "b6_q3",
+                    question: "Câu nêu hoạt động là:",
+                    options: [
+                        { text: "Mai là cô bé ngoan.", isCorrect: false },
+                        { text: "Mai thử quét nhà như mẹ.", isCorrect: true },
+                        { text: "Mai rất vui.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b6_q4",
+                    question: "Các từ chỉ sự vật lần lượt điền vào chỗ chấm trong câu “Em nhặt rau giúp..., rồi em lấy ... ra làm bài tập và lấy ... ra vẽ.” là:",
+                    options: [
+                        { text: "mẹ, vở, đất sét", isCorrect: false },
+                        { text: "mẹ, vở, giấy", isCorrect: true },
+                        { text: "mẹ, đất sét, kéo", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b6_q5",
+                    question: "Thêm lần lượt từ ngữ nào vào dòng “Mai ... và ... .” để tạo câu nêu đặc điểm.",
+                    options: [
+                        { text: "là, một học sinh ngoan", isCorrect: false },
+                        { text: "đang, học bài", isCorrect: false },
+                        { text: "nhỏ nhắn, dễ thương", isCorrect: true }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai7",
+            tabName: "Bài 7: Bà tôi",
+            title: "BÀ TÔI",
+            paragraphs: [
+                "Bà tôi đã ngoài sáu mươi tuổi. Mái tóc bà đã điểm bạc, luôn được búi cao gọn gàng. Mỗi khi gội đầu xong, bà thường xoã tóc để hong khô. Tôi rất thích lùa tay vào tóc bà, tìm những sợi tóc sâu.",
+                "Ngày nào cũng vậy, vừa tan trường, tôi đã thấy bà đứng đợi ở cổng. Trông bà thật giản dị trong bộ bà ba và chiếc nón lá quen thuộc. Bà nở nụ cười hiền hậu, nheo đôi mắt đã có vết chân chim âu yếm nhìn tôi. Rồi hai bà cháu cùng đi về trên con đường làng quen thuộc. Bóng bà cao gầy, bóng tôi nhỏ bé, thấp thoáng trong bóng lá và bóng nắng.",
+                "Tối nào, bà cũng kể chuyện cho tôi nghe. Giọng bà ấm áp đưa tôi vào giấc ngủ. Trong lúc mơ màng, tôi vẫn cảm nhận được bàn tay ram ráp của bà xoa nhẹ trên lưng."
+            ],
+            questions: [
+                {
+                    id: "b7_q1",
+                    question: "Mái tóc của bà được miêu tả như thế nào?",
+                    options: [
+                        { text: "Đen nhánh, mượt mà.", isCorrect: false },
+                        { text: "Điểm bạc, búi cao gọn gàng.", isCorrect: true },
+                        { text: "Dài óng ả, tết hai bên.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b7_q2",
+                    question: "Bà mặc gì khi đứng đợi bạn nhỏ ở cổng trường lúc tan học?",
+                    options: [
+                        { text: "Bộ bà ba và nón lá.", isCorrect: true },
+                        { text: "Áo dài hoa tự tay bà may.", isCorrect: false },
+                        { text: "Áo khoác mùa đông.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b7_q3",
+                    question: "Điều gì ở người bà đã nhẹ nhàng đưa bạn nhỏ vào giấc ngủ mỗi tối?",
+                    options: [
+                        { text: "Những khúc hát ru ầu ơ của bà", isCorrect: false },
+                        { text: "Giọng kể chuyện ấm áp của bà", isCorrect: true },
+                        { text: "Tiếng quạt nan đưa gió phe phẩy", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b7_q4",
+                    question: "Câu văn: \"Bà nở nụ cười hiền hậu, nheo đôi mắt đã có vết chân chim âu yếm nhìn tôi.\" thể hiện điều gì?",
+                    options: [
+                        { text: "Bà nghiêm khắc với cháu.", isCorrect: false },
+                        { text: "Bà yêu thương cháu.", isCorrect: true },
+                        { text: "Bà vất vả với cháu.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b7_q5",
+                    question: "Nhóm từ ngữ nào dưới đây chỉ đặc điểm tính cách và ngoại hình của người bà trong bài đọc?",
+                    options: [
+                        { text: "búi cao, hiền hậu, ấm áp, ram ráp", isCorrect: true },
+                        { text: "đứng đợi, lùa tay, hong khô, kể chuyện", isCorrect: false },
+                        { text: "chiếc nón, con đường làng, giấc ngủ, mái tóc", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai8",
+            tabName: "Bài 8: Út Tin",
+            title: "ÚT TIN",
+            paragraphs: [
+                "Út Tin vừa theo ba đi cắt tóc về. Mái tóc đen dày được cắt cao lên, thật gọn gàng.",
+                "Quanh hai tai, sau gáy em chỉ còn vệt chân tóc đen mờ. Không còn vướng tóc mái, cái trán dô lộ ra, nhìn rõ nét tinh nghịch. Gương mặt em trông lém lỉnh hẳn. Cái mũi như hếch thêm, còn ánh mắt hệt đang cười. Tôi thấy như có trăm vì sao bé tí cùng trốn trong mắt em.",
+                "Bên má em vẫn còn dính vụn tóc chưa phủi kĩ. Hai má phúng phính bỗng thành cái bánh sữa có rắc thêm mấy hạt mè. Tôi định bẹo má trêu nhưng rồi lại đưa tay phủi tóc cho em. Ngày mai, Út Tin là học sinh lớp Hai rồi. Em chẳng thích bị trêu vậy đâu!"
+            ],
+            questions: [
+                {
+                    id: "b8_q1",
+                    question: "Út Tin vừa đi cắt tóc về cùng với ai?",
+                    options: [
+                        { text: "cùng với anh trai", isCorrect: false },
+                        { text: "cùng với ba", isCorrect: true },
+                        { text: "cùng với mẹ", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q2",
+                    question: "Sau khi cắt tóc, gương mặt của Út Tin trông như thế nào?",
+                    options: [
+                        { text: "tròn trịa, dễ thương", isCorrect: false },
+                        { text: "lém lỉnh, tinh nghịch", isCorrect: true },
+                        { text: "bẽn lẽn, sợ sệt", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q3",
+                    question: "Vì sao tác giả định bẹo má nhưng lại đưa tay phủi tóc cho Út Tin?",
+                    options: [
+                        { text: "vì sợ làm em đau", isCorrect: false },
+                        { text: "vì em không thích bị trêu", isCorrect: true },
+                        { text: "vì má em còn dính vụn tóc", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q4",
+                    question: "Hình ảnh “trăm vì sao bé tí” được dùng để tả bộ phận nào của Út Tin?",
+                    options: [
+                        { text: "Mái tóc", isCorrect: false },
+                        { text: "Đôi mắt", isCorrect: true },
+                        { text: "Hai má", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q5",
+                    question: "Các từ “gọn gàng, tinh nghịch, lém lỉnh, phúng phính” là:",
+                    options: [
+                        { text: "Từ chỉ hoạt động", isCorrect: false },
+                        { text: "Từ chỉ đặc điểm", isCorrect: true },
+                        { text: "Từ chỉ sự vật", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q6",
+                    question: "Từ chỉ hoạt động thích hợp điền vào chỗ chấm trong câu: “Các bạn đang................. trong phòng học.”",
+                    options: [
+                        { text: "nhảy dây", isCorrect: false },
+                        { text: "đọc sách", isCorrect: true },
+                        { text: "giảng bài", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q7",
+                    question: "Câu “Mẹ tôi rửa bát đũa.” được viết theo mẫu câu nào?",
+                    options: [
+                        { text: "Câu nêu đặc điểm", isCorrect: false },
+                        { text: "Câu nêu hoạt động", isCorrect: true },
+                        { text: "Câu giới thiệu", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q8",
+                    question: "Câu “Mái tóc bà đã điểm bạc.” được viết theo mẫu câu nào?",
+                    options: [
+                        { text: "Câu nêu hoạt động", isCorrect: false },
+                        { text: "Câu nêu đặc điểm", isCorrect: true },
+                        { text: "Câu giới thiệu", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b8_q9",
+                    question: "Các từ sau: bút, sách, vở, quạt, phấn là từ chỉ:",
+                    options: [
+                        { text: "Từ chỉ hoạt động", isCorrect: false },
+                        { text: "Từ chỉ đặc điểm", isCorrect: false },
+                        { text: "Từ chỉ sự vật", isCorrect: true }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai9",
+            tabName: "Bài 9: Cái bàn học của tôi",
+            title: "CÁI BÀN HỌC CỦA TÔI",
+            paragraphs: [
+                "Bố tôi làm nghề thợ mộc. Ngày tôi chuẩn bị vào lớp Một, bố tặng tôi một món quà đặc biệt. Đó là một cái bàn nhỏ xinh tự tay bố đóng.",
+                "Năm nay, tôi đã lên lớp Hai nhưng màu gỗ vẫn còn vàng óng, mặt bàn nhẵn và sạch sẽ. Mặt bàn không quá rộng nhưng đủ để tôi đặt một chiếc đèn học và những quyển sách. Bên dưới bàn có hai ngăn nhỏ để tôi đựng đồ dùng học tập. Tôi rất thích hai ngăn bàn này vì nó giống như một kho báu bí mật. Dưới chân bàn, bố còn đóng một thanh gỗ ngang để tôi gác lên mỗi khi mỏi chân. Ở một góc bàn, bố khắc dòng chữ \"Tặng con trai yêu thương!\".",
+                "Với tôi, đây là cái bàn đẹp nhất trên đời. Mỗi khi ngồi vào bàn học, tôi lại thấy thân quen và ấm áp như có bố ngồi bên cạnh."
+            ],
+            questions: [
+                {
+                    id: "b9_q1",
+                    question: "Bố tặng chiếc bàn cho bạn nhỏ vào dịp nào?",
+                    options: [
+                        { text: "Khi bạn nhỏ chuẩn bị vào lớp Một.", isCorrect: true },
+                        { text: "Khi bạn nhỏ đạt học sinh giỏi.", isCorrect: false },
+                        { text: "Khi bạn nhỏ tròn 6 tuổi.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b9_q2",
+                    question: "Chiếc bàn bố bạn nhỏ đóng có đặc điểm nổi bật gì?",
+                    options: [
+                        { text: "gỗ sơn trắng, mặt bàn nhẵn sạch", isCorrect: false },
+                        { text: "gỗ vàng óng, mặt bàn nhẵn và sạch sẽ", isCorrect: true },
+                        { text: "gỗ vàng óng, mặt bàn nhẵn bóng", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b9_q3",
+                    question: "Ở một góc bàn học, bố đã khắc dòng chữ ý nghĩa nào?",
+                    options: [
+                        { text: "“Chăm ngoan, học giỏi!”", isCorrect: false },
+                        { text: "“Tặng con trai yêu thương!”", isCorrect: true },
+                        { text: "“Học tập là tương lai.”", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b9_q4",
+                    question: "Các từ “vàng óng, nhẵn, sạch sẽ, nhỏ xinh, ấm áp” là:",
+                    options: [
+                        { text: "Từ chỉ sự vật", isCorrect: false },
+                        { text: "Từ chỉ đặc điểm", isCorrect: true },
+                        { text: "Từ chỉ hoạt động", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b9_q5",
+                    question: "Câu nào dưới đây nêu đặc điểm của chiếc bàn học?",
+                    options: [
+                        { text: "Chiếc bàn học rất xinh xắn và chắc chắn.", isCorrect: true },
+                        { text: "Chiếc bàn học bố tự tay đóng cho bạn nhỏ.", isCorrect: false },
+                        { text: "Chiếc bàn học bố mua về tặng bạn nhỏ.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b9_q6",
+                    question: "Câu “Đây là cái bàn đẹp nhất trên đời.” được cấu tạo theo mẫu câu nào?",
+                    options: [
+                        { text: "Ai là gì?", isCorrect: true },
+                        { text: "Ai thế nào?", isCorrect: false },
+                        { text: "Ai làm gì?", isCorrect: false }
+                    ]
+                }
+            ]
+        },
+        {
+            id: "bai10",
+            tabName: "Bài 10: Bọ rùa tìm mẹ",
+            title: "BỌ RÙA TÌM MẸ",
+            paragraphs: [
+                "Bọ rùa đang ngồi chờ mẹ. Bỗng, nó thấy chị châu chấu có bộ cánh xanh biếc bay ngang bụi cúc. Nó liền lấy giấy bút ra vẽ. Châu chấu nhảy đi, bọ rùa vội đuổi theo nên lạc đường.",
+                "Bọ rùa oà khóc. – Sao vậy em? – Một anh kiến hỏi. – Em tìm mẹ ạ. – Mẹ em trông thế nào? – Mẹ em rất đẹp ạ. Bọ rùa lấy bút vẽ mẹ, kiến xem rồi bảo: – Mẹ em rất đẹp nhưng anh chưa nhìn thấy bao giờ.",
+                "Bọ rùa bèn cầm bức vẽ, đứng bên đường. Con vật nào đi qua, nó cũng hỏi: \"Có thấy mẹ em ở đâu không?\". Các con vật đều trả lời không thấy và bảo nó đứng chờ.",
+                "Chờ một lúc lâu, mệt quá, bọ rùa ngồi phịch xuống, khóc oà lên. Bỗng bọ rùa nghe kiến gọi: – Em à... Ngẩng đầu lên, nó thấy ong, kiến, rùa, rái cá và cả mẹ nữa. Bọ rùa chạy ào tới, mẹ ôm chặt bọ rùa và bảo: – Các bạn đưa mẹ tới được đây là nhờ bức vẽ của con."
+            ],
+            questions: [
+                {
+                    id: "b10_q1",
+                    question: "Vì sao bọ rùa bị lạc đường?",
+                    options: [
+                        { text: "mải chơi đi vào rừng sâu", isCorrect: false },
+                        { text: "vội đuổi theo chị châu chấu", isCorrect: true },
+                        { text: "mải tìm hoa cúc vàng", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b10_q2",
+                    question: "Khi thấy bọ rùa đang oà khóc bên đường, ai là người đầu tiên đến hỏi han?",
+                    options: [
+                        { text: "chị châu chấu", isCorrect: false },
+                        { text: "bạn rùa con", isCorrect: false },
+                        { text: "một anh kiến", isCorrect: true }
+                    ]
+                },
+                {
+                    id: "b10_q3",
+                    question: "Bọ rùa đã làm gì khi các con vật hỏi mẹ em trông thế nào?",
+                    options: [
+                        { text: "Lấy bút vẽ mẹ ra cho mọi người xem.", isCorrect: true },
+                        { text: "Khóc to hơn và bỏ chạy.", isCorrect: false },
+                        { text: "Nhờ anh kiến đi tìm giúp.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b10_q4",
+                    question: "Những con vật nào đã cùng mẹ bọ rùa tìm đến chỗ bọ rùa?",
+                    options: [
+                        { text: "Kiến, thỏ, rùa, rái cá.", isCorrect: false },
+                        { text: "Ong, kiến, rùa, rái cá.", isCorrect: true },
+                        { text: "Châu chấu, ong, kiến, rùa.", isCorrect: false }
+                    ]
+                },
+                {
+                    id: "b10_q5",
+                    question: "Khi gặp lại bọ rùa, mẹ đã nói gì?",
+                    options: [
+                        { text: "Mẹ bảo bọ rùa lần sau không được đi chơi xa.", isCorrect: false },
+                        { text: "Các bạn đưa mẹ tới được đây là nhờ bức vẽ của con.", isCorrect: true },
+                        { text: "Mẹ khen bọ rùa vẽ rất đẹp.", isCorrect: false }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    const STORAGE_KEY = "tv2_hk1_hanle_2026_v1";
+    let appState = { currentTab: 0, lessons: {} };
+    let timerInterval = null;
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function shuffleOptionsSmart(options) {
+        const fixedKeywords = ["tất cả đều đúng", "tất cả các ý trên", "cả a, b", "cả 3 ý"];
+        const normalOpts = [];
+        const fixedOpts = [];
+
+        options.forEach(opt => {
+            const lower = opt.text.toLowerCase();
+            if (fixedKeywords.some(kw => lower.includes(kw))) {
+                fixedOpts.push(opt);
+            } else {
+                normalOpts.push(opt);
+            }
+        });
+
+        return [...shuffleArray(normalOpts), ...fixedOpts];
+    }
+
+    function initLessonState(lessonIndex) {
+        const lesson = lessonsData[lessonIndex];
+        const shuffledQuestions = shuffleArray(lesson.questions).map(q => ({
+            ...q,
+            shuffledOptions: shuffleOptionsSmart(q.options)
+        }));
+
+        appState.lessons[lesson.id] = {
+            questions: shuffledQuestions,
+            answers: {},
+            submitted: false,
+            elapsedSeconds: 0
+        };
+        saveState();
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                appState = JSON.parse(saved);
+            } catch (e) {
+                appState = { currentTab: 0, lessons: {} };
+            }
+        }
+        lessonsData.forEach((lesson, idx) => {
+            if (!appState.lessons[lesson.id]) {
+                initLessonState(idx);
+            }
+        });
+    }
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function formatTime(totalSeconds) {
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        const currentLesson = lessonsData[appState.currentTab];
+        const lessonState = appState.lessons[currentLesson.id];
+
+        document.getElementById("timerDisplay").textContent = formatTime(lessonState.elapsedSeconds);
+
+        if (!lessonState.submitted) {
+            timerInterval = setInterval(() => {
+                lessonState.elapsedSeconds++;
+                document.getElementById("timerDisplay").textContent = formatTime(lessonState.elapsedSeconds);
+                saveState();
+            }, 1000);
+        }
+    }
+
+    function renderTabs() {
+        const tabsContainer = document.getElementById("tabsContainer");
+        tabsContainer.innerHTML = "";
+        lessonsData.forEach((lesson, index) => {
+            const btn = document.createElement("button");
+            const isDone = appState.lessons[lesson.id]?.submitted;
+            btn.className = "tab-btn" + (index === appState.currentTab ? " active" : "") + (isDone ? " done-badge" : "");
+            btn.textContent = lesson.tabName;
+            btn.onclick = () => switchTab(index);
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    function switchTab(index) {
+        appState.currentTab = index;
+        saveState();
+        renderTabs();
+        renderCurrentLesson();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCurrentLesson() {
+        const lesson = lessonsData[appState.currentTab];
+        const lessonState = appState.lessons[lesson.id];
+
+        document.getElementById("alertBox").style.display = "none";
+        document.getElementById("readingTitle").textContent = lesson.title;
+        document.getElementById("readingContent").innerHTML = lesson.paragraphs.map(p => `<p>${p}</p>`).join("");
+
+        const qContainer = document.getElementById("questionsContainer");
+        qContainer.innerHTML = "";
+        const labels = ["a", "b", "c", "d"];
+
+        lessonState.questions.forEach((q, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `card_${q.id}`;
+
+            const title = document.createElement("div");
+            title.className = "question-title";
+            title.textContent = `Câu ${qIdx + 1}: ${q.question}`;
+            card.appendChild(title);
+
+            const optList = document.createElement("div");
+            optList.className = "options-list";
+
+            q.shuffledOptions.forEach((opt, optIdx) => {
+                const label = document.createElement("label");
+                label.className = "option-label";
+
+                const radio = document.createElement("input");
+                radio.type = "radio";
+                radio.name = q.id;
+                radio.value = optIdx;
+                radio.disabled = lessonState.submitted;
+
+                if (lessonState.answers[q.id] === optIdx) {
+                    radio.checked = true;
+                }
+
+                radio.onchange = () => {
+                    lessonState.answers[q.id] = optIdx;
+                    card.classList.remove("unanswered-highlight");
+                    saveState();
+                };
+
+                const span = document.createElement("span");
+                span.textContent = `${labels[optIdx]}. ${opt.text}`;
+
+                label.appendChild(radio);
+                label.appendChild(span);
+                optList.appendChild(label);
+            });
+
+            card.appendChild(optList);
+
+            const feedback = document.createElement("div");
+            feedback.className = "feedback";
+            feedback.id = `fb_${q.id}`;
+            card.appendChild(feedback);
+
+            qContainer.appendChild(card);
+        });
+
+        const submitBtn = document.getElementById("submitBtn");
+        const resultBoard = document.getElementById("resultBoard");
+
+        if (lessonState.submitted) {
+            submitBtn.style.display = "none";
+            evaluateAndShowResult(false);
+        } else {
+            submitBtn.style.display = "inline-block";
+            resultBoard.style.display = "none";
+        }
+
+        startTimer();
+    }
+
+    function submitQuiz() {
+        const lesson = lessonsData[appState.currentTab];
+        const lessonState = appState.lessons[lesson.id];
+        const alertBox = document.getElementById("alertBox");
+
+        const unansweredNumbers = [];
+        let firstUnansweredCard = null;
+
+        lessonState.questions.forEach((q, idx) => {
+            const card = document.getElementById(`card_${q.id}`);
+            if (lessonState.answers[q.id] === undefined) {
+                unansweredNumbers.push(idx + 1);
+                card.classList.add("unanswered-highlight");
+                if (!firstUnansweredCard) firstUnansweredCard = card;
+            } else {
+                card.classList.remove("unanswered-highlight");
+            }
+        });
+
+        if (unansweredNumbers.length > 0) {
+            alertBox.textContent = `⚠️ Em chưa hoàn thành các câu: ${unansweredNumbers.join(", ")}. Hãy làm hết các câu rồi mới nộp bài nhé!`;
+            alertBox.style.display = "block";
+            if (firstUnansweredCard) {
+                firstUnansweredCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            return;
+        }
+
+        alertBox.style.display = "none";
+        lessonState.submitted = true;
+        saveState();
+        renderTabs();
+        if (timerInterval) clearInterval(timerInterval);
+
+        document.getElementById("submitBtn").style.display = "none";
+        evaluateAndShowResult(true);
+    }
+
+    function evaluateAndShowResult(scrollToResult) {
+        const lesson = lessonsData[appState.currentTab];
+        const lessonState = appState.lessons[lesson.id];
+        const labels = ["a", "b", "c", "d"];
+
+        let correctCount = 0;
+        const total = lessonState.questions.length;
+
+        lessonState.questions.forEach((q) => {
+            const card = document.getElementById(`card_${q.id}`);
+            const feedback = document.getElementById(`fb_${q.id}`);
+            const selectedIdx = lessonState.answers[q.id];
+            const selectedOpt = q.shuffledOptions[selectedIdx];
+
+            card.querySelectorAll("input[type='radio']").forEach(r => r.disabled = true);
+
+            if (selectedOpt && selectedOpt.isCorrect) {
+                correctCount++;
+                card.classList.add("correct");
+                feedback.className = "feedback show correct-text";
+                feedback.textContent = "✅ Chính xác!";
+            } else {
+                card.classList.add("wrong");
+                const correctIdx = q.shuffledOptions.findIndex(o => o.isCorrect);
+                const correctText = `${labels[correctIdx]}. ${q.shuffledOptions[correctIdx].text}`;
+                feedback.className = "feedback show wrong-text";
+                feedback.textContent = `❌ Chưa đúng. Đáp án đúng là: ${correctText}`;
+            }
+        });
+
+        const score = ((correctCount / total) * 10).toFixed(1).replace(/\.0$/, "");
+        const wrongCount = total - correctCount;
+
+        document.getElementById("scoreText").textContent = `Điểm số: ${score} / 10 điểm`;
+        document.getElementById("resultDetails").innerHTML = `
+            <span>✅ Số câu đúng: ${correctCount}/${total}</span>
+            <span>❌ Số câu sai: ${wrongCount}/${total}</span>
+            <span>⏱️ Thời gian làm bài: ${formatTime(lessonState.elapsedSeconds)}</span>
+        `;
+
+        const resultBoard = document.getElementById("resultBoard");
+        resultBoard.style.display = "block";
+        if (scrollToResult) {
+            resultBoard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }
+
+    function resetCurrentLesson() {
+        const lesson = lessonsData[appState.currentTab];
+        if (confirm(`Em có muốn làm lại "${lesson.tabName}" không? Câu hỏi và đáp án sẽ được đảo lại mới.`)) {
+            initLessonState(appState.currentTab);
+            renderTabs();
+            renderCurrentLesson();
+        }
+    }
+
+    loadState();
+    renderTabs();
+    renderCurrentLesson();
+</script>
+
+</body>
+</html>
